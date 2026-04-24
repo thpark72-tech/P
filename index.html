@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - Photo Editor</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Lumina</h2>
+                <p>Photo Editor</p>
+            </div>
+
+            <div class="control-section disabled" id="controls-panel">
+                <div class="filters-group">
+                    <h3 class="section-title">Filters</h3>
+                    
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="brightness">Brightness</label>
+                            <span class="value-display" id="brightness-val">100%</span>
+                        </div>
+                        <input type="range" id="brightness" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="contrast">Contrast</label>
+                            <span class="value-display" id="contrast-val">100%</span>
+                        </div>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="saturation">Saturation</label>
+                            <span class="value-display" id="saturation-val">100%</span>
+                        </div>
+                        <input type="range" id="saturation" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="grayscale">Grayscale</label>
+                            <span class="value-display" id="grayscale-val">0%</span>
+                        </div>
+                        <input type="range" id="grayscale" min="0" max="100" value="0">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="sepia">Sepia</label>
+                            <span class="value-display" id="sepia-val">0%</span>
+                        </div>
+                        <input type="range" id="sepia" min="0" max="100" value="0">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="blur">Blur</label>
+                            <span class="value-display" id="blur-val">0px</span>
+                        </div>
+                        <input type="range" id="blur" min="0" max="20" value="0" step="0.5">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <div class="filter-info">
+                            <label for="invert">Invert</label>
+                            <span class="value-display" id="invert-val">0%</span>
+                        </div>
+                        <input type="range" id="invert" min="0" max="100" value="0">
+                    </div>
+                </div>
+
+                <div class="transform-group">
+                    <h3 class="section-title">Transform</h3>
+                    <div class="transform-buttons">
+                        <button class="icon-btn" id="rotate-left" title="Rotate Left">
+                            <i class="ph ph-arrow-u-up-left"></i>
+                        </button>
+                        <button class="icon-btn" id="rotate-right" title="Rotate Right">
+                            <i class="ph ph-arrow-u-up-right"></i>
+                        </button>
+                        <button class="icon-btn" id="flip-x" title="Flip Horizontal">
+                            <i class="ph ph-arrows-left-right"></i>
+                        </button>
+                        <button class="icon-btn" id="flip-y" title="Flip Vertical">
+                            <i class="ph ph-arrows-down-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-group">
+                <button class="btn btn-secondary" id="reset-btn" disabled>Reset Filters</button>
+                <button class="btn btn-primary" id="download-btn" disabled>
+                    <i class="ph ph-download-simple"></i> Download Image
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Editor Area -->
+        <main class="editor-main">
+            <div class="image-workspace" id="workspace">
+                <div class="upload-placeholder" id="upload-placeholder">
+                    <div class="upload-content">
+                        <div class="icon-circle">
+                            <i class="ph ph-image"></i>
+                        </div>
+                        <h2>Upload an Image</h2>
+                        <p>Drag and drop or click to browse</p>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <button class="btn btn-primary upload-btn" onclick="document.getElementById('file-input').click()">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="image-preview-container hidden" id="preview-container">
+                    <img id="image-preview" src="" alt="Preview">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
